@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PLANTILLA DE PROYECTO · estructura: portada → capítulos numerados (texto + figuras) → conclusión oscura → créditos → siguiente -->
+<title>¿Quién pide toda esta comida? Análisis de comida a domicilio · Juan Esteban Grisales Román</title>
+<meta name="description" content="Análisis de datos de 2,240 clientes de comida a domicilio con Excel y Power BI: quién compra, cómo responde a descuentos y campañas. Por Juan Esteban Grisales Román.">
+<link rel="canonical" href="https://estebangrisales.github.io/proyectos/comida-a-domicilio.html">
+<meta name="author" content="Juan Esteban Grisales Román">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Juan Esteban Grisales Román">
+<meta property="og:title" content="¿Quién pide toda esta comida? Análisis de comida a domicilio · Juan Esteban Grisales Román">
+<meta property="og:description" content="Análisis de datos de 2,240 clientes de comida a domicilio con Excel y Power BI: quién compra, cómo responde a descuentos y campañas. Por Juan Esteban Grisales Román.">
+<meta property="og:image" content="https://estebangrisales.github.io/proyectos/img/comida/portada.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='9' cy='9' r='7' fill='%231F3FBF'/%3E%3Crect x='17' y='2' width='13' height='13' fill='%23E63B2E'/%3E%3Cpath d='M2 30 9 17 16 30Z' fill='%23F2C230'/%3E%3Cpath d='M17 30a7 7 0 0 1 13 0Z' fill='%23161616'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="proyecto.css">
+<style>:root{--accent:var(--blue)}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"¿Quién pide toda esta comida? Análisis de comida a domicilio","description":"Análisis de datos de 2,240 clientes de comida a domicilio con Excel y Power BI: quién compra, cómo responde a descuentos y campañas. Por Juan Esteban Grisales Román.","image":"https://estebangrisales.github.io/proyectos/img/comida/portada.png","inLanguage":"es","author":{"@type":"Person","name":"Juan Esteban Grisales Román"}}</script>
+</head>
+<body>
+<nav>
+ <a class="logo" href="../index.html" aria-label="Juan Esteban Grisales Román, inicio">JG<sup>*</sup><span class="nm">Juan Grisales</span></a>
+ <a href="../index.html#lab"><span data-es>← Proyectos</span><span data-en>← Projects</span></a>
+ <button id="lang" aria-label="Cambiar idioma / Switch language">EN</button>
+</nav>
+<header class="cover"><div class="wrap">
+ <div class="crumb mono"><span class="sh c"></span><a href="../index.html#lab"><span data-es>Laboratorio</span><span data-en>Lab</span></a> / <span data-es>Análisis de estudio</span><span data-en>Study analysis</span></div>
+ <h1><span data-es>Comida a domicilio <em>al rescate.</em></span><span data-en>Food delivery <em>to the rescue.</em></span></h1>
+ <p class="lede"><span data-es>¿Quién pide toda esta comida? Analicé 2,240 clientes de un servicio de entrega para descubrirlo, y la respuesta no fue la que esperaba.</span><span data-en>Who orders all this food? I analyzed 2,240 customers of a delivery service to find out, and the answer wasn't what I expected.</span></p>
+ <dl class="meta"><div><dt><span data-es>Tipo</span><span data-en>Type</span></dt><dd><span data-es>Análisis de marketing</span><span data-en>Marketing analysis</span></dd></div><div><dt><span data-es>Mi rol</span><span data-en>My role</span></dt><dd><span data-es>Analista de datos</span><span data-en>Data analyst</span></dd></div><div><dt><span data-es>Herramientas</span><span data-en>Tools</span></dt><dd><div class="chips"><span>Excel</span><span>Power BI</span><span>Kaggle</span></div></dd></div><div><dt><span data-es>Contexto</span><span data-en>Context</span></dt><dd>Maven Analytics #DataChallenge · bootcamp datdata</dd></div></dl>
+ 
+ <div class="cover-img"><img src="img/comida/portada.png" alt=""></div>
+</div></header>
+<main>
+<!-- CAPÍTULO 01 -->
+<section class="blk"><div class="wrap blk-grid">
+ <div class="blk-n mono"><span class="sh c"></span>01 · <span data-es>Contexto</span><span data-en>Context</span></div>
+ <div class="prose rv"><h2><span data-es>Datos y entrega <em>a domicilio.</em></span><span data-en>Data and <em>delivery.</em></span></h2><p><span data-es>Antes, cocinar en casa era lo normal y salir a comer se reservaba para ocasiones especiales. Hoy, después de un día largo o con el refri vacío, pedir a domicilio es casi irresistible.</span><span data-en>Cooking at home used to be the norm, and eating out was for special occasions. Today, after a long day or with an empty fridge, ordering in is almost irresistible.</span></p><p><span data-es>En un mundo donde el tiempo no alcanza, la entrega a domicilio se volvió un salvavidas: cuesta más, pero para mucha gente la comodidad lo vale. Como profesional joven e independiente, yo mismo dependo de ella, incluso cuando me enfermo.</span><span data-en>In a world where time never stretches far enough, delivery became a lifeline: it costs more, but for many the convenience is worth it. As a young independent professional, I rely on it myself, even when I'm sick.</span></p><p><span data-es>Como proyecto personal para fortalecer mis habilidades analíticas, y después de una semana en el bootcamp de <b>datdata</b>, tomé una base de datos del <b>#DataChallenge de Maven Analytics</b> y la analicé con <b>Excel y Power BI</b>. Mi papel fue el de analista: explorar los datos y resumir lo que encontré.</span><span data-en>As a personal project to sharpen my analytical skills, and after a week at the <b>datdata</b> bootcamp, I took a dataset from the <b>Maven Analytics #DataChallenge</b> and analyzed it with <b>Excel and Power BI</b>. My role was analyst: explore the data and summarize the findings.</span></p><h3><span data-es>El objetivo de la empresa</span><span data-en>The company's goal</span></h3><ul class="list"><li><span data-es>Mejorar su estrategia de marketing.</span><span data-en>Improve its marketing strategy.</span></li><li><span data-es>Medir la efectividad de sus campañas.</span><span data-en>Measure campaign effectiveness.</span></li><li><span data-es>Entender mejor a sus consumidores.</span><span data-en>Understand its customers better.</span></li></ul></div>
+</div></section>
+<!-- CAPÍTULO 02 -->
+<section class="blk"><div class="wrap blk-grid">
+ <div class="blk-n mono"><span class="sh s"></span>02 · <span data-es>El cliente</span><span data-en>The customer</span></div>
+ <div class="prose rv"><h2><span data-es>¿Y quién compra <em>toda esta comida?</em></span><span data-en>So who buys <em>all this food?</em></span></h2><blockquote><span data-es>Veamos los datos. Ellos nos lo dirán.</span><span data-en>Let's look at the data. It will tell us.</span></blockquote><div class="stats"><div class="stat"><b>2,240</b><span><span data-es>clientes</span><span data-en>customers</span></span></div><div class="stat"><b>55</b><span><span data-es>años, edad promedio</span><span data-en>average age</span></span></div><div class="stat"><b>$52.25k</b><span><span data-es>ingreso anual promedio (USD)</span><span data-en>average annual income (USD)</span></span></div><div class="stat"><b>1+</b><span><span data-es>dependiente por cliente</span><span data-en>dependent per customer</span></span></div></div><h3><span data-es>El perfil promedio</span><span data-en>The average profile</span></h3><ul class="list"><li><span data-es><b>Edad promedio de 55 años</b>, lo que rompe la idea de que el servicio es solo para jóvenes.</span><span data-en><b>Average age of 55</b>, breaking the idea that delivery is just for young people.</span></li><li><span data-es>En su mayoría <b>casados</b>.</span><span data-en>Mostly <b>married</b>.</span></li><li><span data-es>Ingreso anual promedio de <b>$52.25 mil dólares</b>.</span><span data-en>Average annual income of <b>$52.25k</b>.</span></li><li><span data-es>Principalmente de <b>España</b>.</span><span data-en>Mainly from <b>Spain</b>.</span></li><li><span data-es>La mayoría con <b>educación universitaria</b>.</span><span data-en>Most with a <b>university degree</b>.</span></li><li><span data-es>En promedio, cada cliente tiene <b>al menos un dependiente</b>.</span><span data-en>On average, each customer has <b>at least one dependent</b>.</span></li></ul></div>
+</div></section>
+<!-- CAPÍTULO 03 -->
+<section class="blk"><div class="wrap blk-grid">
+ <div class="blk-n mono"><span class="sh t"></span>03 · <span data-es>Hallazgos</span><span data-en>Findings</span></div>
+ <div class="prose rv"><h2><span data-es>La realidad de los <em>pedidos a domicilio.</em></span><span data-en>The reality of <em>delivery orders.</em></span></h2><h3><span data-es>El grupo más activo tiene entre 40 y 50 años</span><span data-en>The most active group is 40 to 50</span></h3><p><span data-es>Al analizar los datos con detenimiento apareció un patrón: el grupo de edad que más compra a domicilio está entre los 40 y 50 años. Eso también abre una oportunidad: atraer a los más jóvenes.</span><span data-en>Looking closely at the data, a pattern appeared: the age group that orders the most is 40 to 50. That also opens an opportunity: attracting younger customers.</span></p><h3><span data-es>Los jóvenes compran con descuento</span><span data-en>Younger customers buy on discount</span></h3><p><span data-es>Los clientes más jóvenes son los que más compran usando descuentos. Promociones y programas de recompensas podrían impulsar las ventas en ese grupo (y, como cliente joven, coincido).</span><span data-en>Younger customers are the most likely to buy with discounts. Promotions and reward programs could boost sales in that group (and, as a young customer, I agree).</span></p><h3><span data-es>A más ingreso, más pedidos</span><span data-en>More income, more orders</span></h3><p><span data-es>Al cruzar ingreso familiar con compras a domicilio, la relación es clara: conforme sube el ingreso, también suben los pedidos.</span><span data-en>Crossing household income with delivery purchases, the relationship is clear: as income rises, so do orders.</span></p><h3><span data-es>Enero trae clientes nuevos</span><span data-en>January brings new customers</span></h3><p><span data-es>Los clientes nuevos aumentaron en enero, probablemente por temporada: con frío, salir apetece menos. Por eso conviene lanzar promociones en los meses más tranquilos.</span><span data-en>New customers rose in January, probably seasonal: when it's cold, going out is less appealing. That's why promotions make sense in quieter months.</span></p><figure class="fig "><img src="img/comida/dashboard.png" alt="Dashboard final en Power BI: perfil de clientes, compras por edad, descuentos, ingreso y campañas." loading="lazy"><figcaption><span data-es>Dashboard final en Power BI: perfil de clientes, compras por edad, descuentos, ingreso y campañas.</span><span data-en>Final Power BI dashboard: customer profile, purchases by age, discounts, income and campaigns.</span></figcaption></figure></div>
+</div></section>
+
+<!-- CONCLUSIÓN (bloque oscuro) -->
+<section class="blk rec"><div class="wrap blk-grid">
+ <div class="blk-n mono"><span class="sh h" style="background:var(--chalk)"></span>04 · <span data-es>Conclusión</span><span data-en>Conclusion</span></div>
+ <div class="prose rv"><h2><span data-es>¿Retenerlos o <em>ir por los demás?</em></span><span data-en>Keep them or <em>go after the rest?</em></span></h2><p><span data-es>Los clientes <b>casados de 50 a 60 años</b> fueron los que más gastaron durante las campañas. La pregunta para la siguiente es estratégica: ¿enfocarse en retenerlos, o diseñar algo distinto para los demás grupos de edad?</span><span data-en><b>Married customers aged 50 to 60</b> spent the most during campaigns. The question for the next one is strategic: focus on keeping them, or design something different for the other age groups?</span></p><ul class="sum"><li><b><span data-es>Lealtad para jóvenes</span><span data-en>Loyalty for younger buyers</span></b><span data-es>Descuentos y recompensas para el segmento más sensible al precio.</span><span data-en>Discounts and rewards for the most price-sensitive segment.</span></li><li><b><span data-es>Campañas en meses flojos</span><span data-en>Campaigns in slow months</span></b><span data-es>Aprovechar la estacionalidad en lugar de reforzar enero.</span><span data-en>Use seasonality instead of reinforcing January.</span></li></ul><p><span data-es>Este proyecto refleja algo que me tomo en serio: leer e interpretar datos para que sirvan para decidir. ¿Tú qué harías en la próxima campaña?</span><span data-en>This project reflects something I take seriously: reading and interpreting data so it helps decide. What would you do in the next campaign?</span></p></div>
+</div></section>
+
+<!-- CRÉDITOS Y DATOS -->
+<section class="blk"><div class="wrap blk-grid">
+ <div class="blk-n mono"><span class="sh c"></span>05 · <span data-es>Créditos y datos</span><span data-en>Credits & data</span></div>
+ <div class="rv"><div class="credits"><a href="https://www.kaggle.com/datasets/deepaksaw/marketing-dataset" target="_blank" rel="noopener">Dataset · Kaggle ↗</a><a href="https://www.linkedin.com/company/maven-analytics/" target="_blank" rel="noopener">Maven Analytics ↗</a><a href="https://www.linkedin.com/school/datdata/" target="_blank" rel="noopener">Bootcamp datdata ↗</a><a href="https://www.linkedin.com/pulse/comida-domicilio-al-rescate-esteban-grisales-twltc/" target="_blank" rel="noopener"><span data-es>Artículo en LinkedIn</span><span data-en>LinkedIn article</span> ↗</a></div></div>
+</div></section>
+</main>
+<div class="wrap next">
+ <a class="mono" href="../index.html#lab">← <span data-es>Todos los proyectos</span><span data-en>All projects</span></a>
+ <a href="nike-vs-adidas.html"><span class="mono" style="color:var(--muted)"><span data-es>Siguiente</span><span data-en>Next</span> →</span><br><span class="big">Nike vs Adidas</span></a>
+</div>
+<div class="wrap"><footer class="mono"><span>© 2026 Juan Esteban Grisales Román</span><span>CDMX</span></footer></div>
+<script src="proyecto.js"></script>
+</body>
+</html>

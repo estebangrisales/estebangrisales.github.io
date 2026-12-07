@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Esteban Grisales Román · FP&amp;A, Data y Automatización con IA</title>
+<meta name="description" content="Juan Esteban Grisales Román (Juan Grisales), Ingeniero Industrial en FP&amp;A, análisis de datos y automatización con IA en Ciudad de México. Entiendo con datos, construyo con tecnología y mejoro por curiosidad.">
+<link rel="canonical" href="https://estebangrisales.github.io/">
+<meta property="og:url" content="https://estebangrisales.github.io/">
+<meta name="author" content="Juan Esteban Grisales Román">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F3EEE3">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="es_MX">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Juan Esteban Grisales Román">
+<meta property="profile:first_name" content="Juan Esteban">
+<meta property="profile:last_name" content="Grisales Román">
+<meta property="og:title" content="Juan Esteban Grisales Román · FP&amp;A, Data y Automatización con IA">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Juan Esteban Grisales Román · FP&amp;A, Data y Automatización con IA">
+<meta property="og:description" content="FP&A, datos y automatización con IA. Ciudad de México.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='9' cy='9' r='7' fill='%231F3FBF'/%3E%3Crect x='17' y='2' width='13' height='13' fill='%23E63B2E'/%3E%3Cpath d='M2 30 9 17 16 30Z' fill='%23F2C230'/%3E%3Cpath d='M17 30a7 7 0 0 1 13 0Z' fill='%23161616'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#F3EEE3;--paper2:#FBF8F1;--ink:#161616;--muted:#5E5A52;
+ --blue:#1F3FBF;--red:#E63B2E;--yellow:#F2C230;
+ --bp:#0B2A4A;--bpline:#2E5A85;--chalk:#F4F1EA;--cyan:#7FD3F7;
+ --sans:"Archivo",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px;position:relative}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em}
+.light{background:var(--paper);color:var(--ink)}
+.dark{background-color:var(--bp);color:var(--chalk);
+ background-image:linear-gradient(var(--bpline) 1px,transparent 1px),linear-gradient(90deg,var(--bpline) 1px,transparent 1px),linear-gradient(rgba(46,90,133,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(46,90,133,.35) 1px,transparent 1px);
+ background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.dark .muted{color:#A9BCD0}
+.light .muted{color:var(--muted)}
+.sh{display:inline-block;width:14px;height:14px;vertical-align:-2px;flex:none}
+.sh.c{border-radius:50%;background:var(--blue)}
+.sh.s{background:var(--red)}
+.sh.t{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid var(--yellow)}
+.sh.h{height:8px;border-radius:14px 14px 0 0;background:var(--ink);vertical-align:1px}
+.dark .sh.h,.ticker .sh.h{background:var(--chalk)}
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:2px;align-items:center;background:var(--ink);border-radius:999px;padding:6px;box-shadow:0 8px 30px -10px rgba(0,0,0,.4)}
+nav a,nav button{font:500 14px var(--sans);color:#bdb8ad;text-decoration:none;padding:8px 14px;border-radius:999px;border:0;background:none;cursor:pointer}
+nav a:hover{color:#fff}
+nav .logo{font:900 20px var(--sans);letter-spacing:-.06em;color:#fff;padding:4px 14px}
+.logo sup{color:var(--yellow);font-size:15px;display:inline-block;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+nav button{background:var(--yellow);color:var(--ink);font-weight:700}
+.hero{min-height:100vh;display:grid;align-items:center;padding:120px 0 70px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+h1{font-weight:900;font-size:clamp(46px,7.4vw,104px);line-height:.9;letter-spacing:-.05em}
+h1 em{color:var(--blue);font-size:1.06em}
+h1 .u{position:relative;display:inline-block;z-index:0}
+h1 .u::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.14em;background:var(--yellow);z-index:-1;transform-origin:left;transform:scaleX(0);animation:wipe 1s .5s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes wipe{to{transform:scaleX(1)}}
+.roles{margin-bottom:22px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.intro{font-size:18.5px;max-width:46ch;margin:28px 0 32px;color:#2f2d29}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--ink);background:transparent;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--ink)}
+.btn.go{background:var(--blue);border-color:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(40px,6vw,96px);align-items:center}
+.hero h1{font-size:clamp(40px,4.9vw,80px);max-width:15ch}
+.hero-row{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:end;margin-top:44px}
+.hero .intro{margin:28px 0 32px;max-width:50ch}
+.mosaic{display:grid;grid-template-columns:repeat(2,150px);border:2px solid var(--ink);position:relative}
+.tile{background:var(--bg);color:var(--fg);height:150px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;position:relative;overflow:hidden}
+.tile b{font-size:17px;letter-spacing:-.01em;position:relative}.tile small{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;position:relative}
+.tile .n{position:absolute;top:12px;left:14px;font-size:11px;opacity:.7}
+.shp{position:absolute;top:-14px;right:-14px;width:78px;height:78px;background:var(--fg);opacity:.95;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.shp.c{border-radius:50%}.shp.t{clip-path:polygon(50% 0,100% 100%,0 100%);top:10px;right:10px;width:58px;height:52px}
+.shp.h{border-radius:78px 78px 0 0;height:39px;top:18px}
+.shp.s{width:62px;height:62px;top:12px;right:12px}
+.tile:hover .shp{transform:rotate(90deg) scale(1.15)}.tile:hover .shp.c{transform:scale(1.3)}
+.ast{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--chalk);border:2px solid var(--ink);display:grid;place-items:center;font:900 30px/1 var(--sans);color:var(--ink);padding-top:10px;animation:rot 14s linear infinite}
+@keyframes rot{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media (min-width:1200px){.mosaic{grid-template-columns:repeat(2,190px)}.tile{height:190px}.shp{width:96px;height:96px}.shp.s{width:76px;height:76px}.shp.t{width:72px;height:64px}.shp.h{height:48px}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:40px}.mosaic{grid-template-columns:repeat(4,1fr);max-width:600px}.tile{height:auto;aspect-ratio:1}.shp{width:56px;height:56px}}
+@media (max-width:520px){.mosaic{grid-template-columns:repeat(2,1fr)}}
+.ticker{background:var(--ink);color:#d9d4c8;overflow:hidden}
+.ticker div{display:flex;gap:40px;padding:16px 0;width:max-content;animation:slide 38s linear infinite;font-family:var(--mono);font-size:14px;align-items:center}
+.ticker b{color:#fff}.ticker .up{color:var(--yellow)}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:120px 0}
+.head{display:grid;grid-template-columns:210px 1fr;gap:28px;margin-bottom:60px}
+.head .n{padding-top:14px;display:flex;gap:10px;align-items:flex-start}
+h2{font-size:clamp(38px,5.4vw,70px);line-height:.95;letter-spacing:-.045em;font-weight:900}
+.light h2 em{color:var(--red)}
+.dark h2 em{color:var(--yellow)}
+.head p{max-width:54ch;margin-top:16px}
+.manifesto{text-align:center;padding:110px 0}
+.manifesto>.wrap>.mono{color:var(--cyan)}
+.manifesto blockquote{font-size:clamp(30px,4.6vw,60px);font-weight:900;line-height:1.02;letter-spacing:-.04em;max-width:19ch;margin:22px auto}
+.manifesto blockquote em{color:var(--yellow)}
+.manifesto cite{font-style:normal;font-family:var(--mono);font-size:13px;color:#A9BCD0}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;text-align:left;border:1.5px solid var(--bpline);background:rgba(11,42,74,.7)}
+.link{padding:26px 22px;border-right:1.5px solid var(--bpline);position:relative}
+.link:last-child{border-right:0}
+.link .lk{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;margin-bottom:8px}
+.link .lk small{font:400 11px var(--mono);color:var(--cyan);letter-spacing:.06em;text-transform:uppercase;margin-left:auto}
+.link p{font-size:14.5px;color:#C9D6E3;margin-bottom:14px}
+.lab{background:var(--yellow);color:var(--ink);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.lab h2 em{color:var(--blue)}
+.group{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 16px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.pjs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:56px}.pjs:last-child{margin-bottom:0}
+.pj{background:var(--paper);border:2px solid var(--ink);padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s}
+.pj:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--ink)}
+.pj-top{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.1em}
+.pj-top .st{margin-left:auto;background:var(--ink);color:var(--chalk);padding:3px 8px}
+.pj h3{font-size:25px;line-height:1.1;letter-spacing:-.03em;font-weight:900}
+.pj .lede{font-size:16px}.pj p{color:var(--muted);font-size:15px}.pj .lede{color:var(--ink)}
+.go-link{margin-top:auto;font-size:13px;font-weight:600;color:var(--blue);text-decoration:none;align-self:flex-start;border-bottom:2px solid currentColor}
+@media (max-width:760px){.pjs{grid-template-columns:1fr}}
+.link .chip{border-color:var(--bpline);color:#DCE6F0}
+.link p b{color:#fff}
+.link::after{content:"→";position:absolute;right:-10px;top:26px;background:var(--bp);color:var(--yellow);font:700 16px var(--mono);z-index:1}
+.link:last-child::after{content:none}
+.mine{margin:30px auto 0;font-size:16px;color:#C9D6E3;max-width:62ch}
+.mine b{color:var(--yellow)}
+.cases{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.case{grid-column:span 6;background:var(--paper2);border:2px solid var(--ink);padding:26px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s}
+.case:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--ink)}
+.case.wide{grid-column:span 7}.case.narrow{grid-column:span 5}
+.case .viz{height:120px;border:1.5px solid var(--ink);background:var(--paper);overflow:hidden}
+.case .viz svg{width:100%;height:100%;display:block}
+.formula{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.formula .el{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-weight:600}
+.formula em{font-family:var(--mono);font-style:normal;color:var(--ink)}
+.case .lede{font-size:16px;color:var(--ink)}
+.lede b{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--c) 40%,transparent) 0)}
+.case h3{font-size:25px;line-height:1.1;letter-spacing:-.03em;font-weight:900}
+.case p{color:var(--muted);font-size:15.5px}
+.result{display:flex;align-items:baseline;gap:12px;margin-top:auto;padding-top:16px;border-top:1.5px dashed #b9b2a3}
+.result b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:38px;line-height:1;color:var(--c)}
+.result span{font-size:14px;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:11.5px;padding:3px 9px;border:1px solid #c9c2b2;color:#3a3833}
+.draw{stroke-dasharray:600;stroke-dashoffset:600}
+.in .draw{animation:draw 2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.shrink{transform-origin:left;transform-box:fill-box}
+.in .shrink{animation:shrink 2.2s .4s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes shrink{to{transform:scaleX(.03)}}
+.pop{opacity:0}
+.in .pop{animation:pop .5s forwards}
+@keyframes pop{to{opacity:1}}
+.beliefs{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--chalk);background:rgba(11,42,74,.7)}
+.belief{padding:30px 24px;border-right:2px solid var(--chalk);display:flex;flex-direction:column;gap:14px}
+.belief:last-child{border-right:0}
+.belief .ico{width:64px;height:64px;display:grid;place-items:center;background:var(--c);color:var(--ink)}
+.belief .ico.round{border-radius:50%}
+.belief .ico svg{width:34px;height:34px}
+.belief h3{font-size:21px;line-height:1.1;letter-spacing:-.02em;font-weight:900}
+.belief p{font-size:15px;color:#C9D6E3}
+.loud{text-align:center;margin-top:48px;font-size:clamp(24px,3.2vw,38px);font-weight:900;letter-spacing:-.03em}
+.loud em{color:var(--yellow)}
+.path{border-top:2px solid var(--ink)}
+.step{display:grid;grid-template-columns:200px 1fr 40px;gap:28px;padding:26px 0;border-bottom:2px solid var(--ink);align-items:start}
+.step h3{font-size:22px;letter-spacing:-.02em;font-weight:900}
+.step .co{font-family:var(--mono);font-size:13px;color:var(--muted);margin:2px 0 8px}
+.step p{max-width:62ch}
+.step>.sh{width:24px;height:24px;justify-self:end;margin-top:4px}
+.step>.sh.t{width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:24px solid var(--yellow)}
+.step>.sh.h{height:13px;border-radius:24px 24px 0 0;margin-top:14px}
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.k{border:1.5px solid var(--bpline);background:rgba(11,42,74,.75);padding:26px}
+.k .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;height:58px}
+.k .big{width:58px;height:58px;background:var(--c)}
+.k .big.c{border-radius:50%}
+.k .big.t{background:none;width:0;height:0;border-left:31px solid transparent;border-right:31px solid transparent;border-bottom:56px solid var(--yellow)}
+.k .big.h{height:30px;border-radius:60px 60px 0 0;margin-top:28px}
+.k h3{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.k .as{font-family:var(--mono);font-size:11.5px;color:var(--cyan);text-transform:uppercase;letter-spacing:.06em;margin:2px 0 12px}
+.k p{font-size:14.5px;color:#C9D6E3;margin-bottom:16px}
+.k .chip{border-color:var(--bpline);color:#DCE6F0}
+.contact{background:var(--red);color:#fff;padding:80px 56px;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(44px,7vw,100px);max-width:11ch;position:relative}
+.contact h2 em{color:var(--yellow)}
+.contact p{font-size:19px;margin:20px 0 32px;max-width:46ch;position:relative}
+.contact .btn{border-color:#fff;color:#fff;position:relative}
+.contact .btn.go{background:var(--ink);border-color:var(--ink)}
+.contact .btn:hover{box-shadow:3px 3px 0 var(--ink)}
+.contact .deco{position:absolute;right:-70px;top:-70px;width:420px;height:420px}
+.logo .nm{font:700 14px var(--sans);letter-spacing:-.01em;margin-left:10px;padding-left:10px;border-left:1px solid #555;vertical-align:3px}
+.who{font:900 clamp(18px,1.6vw,22px)/1 var(--sans);letter-spacing:-.02em;margin-bottom:14px}
+.side{position:fixed;left:18px;top:50%;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);white-space:nowrap;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);z-index:40;mix-blend-mode:difference;color:#9c968a;display:none}
+.side i{color:var(--red);font-style:normal}
+@media (min-width:1400px){.side{display:block}}
+.wordmark{font:900 clamp(44px,9vw,150px)/.86 var(--sans);letter-spacing:-.055em;margin:72px 0 8px;color:var(--ink)}
+.wordmark sup{color:var(--red);font-size:.45em}
+@media (max-width:560px){.logo .nm{display:none}}
+footer{padding:36px 0 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted)}
+#contacto{padding-bottom:56px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+[data-en]{display:none}
+html[lang=en] [data-es]{display:none}
+html[lang=en] [data-en]{display:revert}
+@media (max-width:960px){
+ .hero .wrap,.head,.step{grid-template-columns:1fr}
+ .case,.case.wide,.case.narrow{grid-column:span 12}
+ .chain,.beliefs,.kit{grid-template-columns:1fr 1fr}
+ .link:nth-child(2){border-right:0}.link:nth-child(-n+2){border-bottom:1.5px solid var(--bpline)}
+ .belief:nth-child(2){border-right:0}.belief:nth-child(-n+2){border-bottom:2px solid var(--chalk)}
+ .link::after{display:none}
+ nav a:not(.logo){display:none}
+ .step>.sh{display:none}
+ section{padding:84px 0}
+ .contact{padding:48px 28px}.contact .deco{width:240px;height:240px;opacity:.45}
+}
+@media (max-width:560px){.chain,.beliefs,.kit{grid-template-columns:1fr}.link,.belief{border-right:0!important;border-bottom:1.5px solid var(--bpline)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.draw{stroke-dashoffset:0}.pop{opacity:1}h1 .u::after{transform:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person",
+"name":"Juan Esteban Grisales Román","alternateName":["Juan Grisales","Esteban Grisales"],"givenName":"Juan Esteban","familyName":"Grisales Román",
+"jobTitle":"FP&A · Data · Automatización con IA",
+"description":"Ingeniero Industrial especializado en FP&A, análisis de datos y automatización con IA.",
+"address":{"@type":"PostalAddress","addressLocality":"Ciudad de México","addressCountry":"MX"},
+"alumniOf":{"@type":"CollegeOrUniversity","name":"Tecnológico Nacional de México (TecNM)"},
+"knowsAbout":["Financial Planning & Analysis","Análisis de datos","Automatización","Inteligencia artificial","SQL","Python","Power BI","Google Apps Script","ERP"],
+"knowsLanguage":["es","en"],
+"url":"https://estebangrisales.github.io/","sameAs":["https://www.linkedin.com/in/estebangrisales/","https://github.com/estebangrisales"]}
+</script>
+</head>
+<body>
+
+<nav>
+ <a class="logo" href="#" aria-label="Juan Esteban Grisales Román, inicio">JG<sup>*</sup><span class="nm">Juan Grisales</span></a>
+ <a href="#casos"><span data-es>Proyectos</span><span data-en>Projects</span></a>
+ <a href="#ciclo"><span data-es>Ciclo</span><span data-en>Cycle</span></a>
+ <a href="#creencias"><span data-es>Creencias</span><span data-en>Beliefs</span></a>
+ <a href="#ruta"><span data-es>Ruta</span><span data-en>Path</span></a>
+ <a href="sobre-mi.html"><span data-es>Sobre mí</span><span data-en>About</span></a>
+ <button id="lang" aria-label="Cambiar idioma / Switch language">EN</button>
+</nav>
+
+<div class="side mono" aria-hidden="true">Juan Esteban Grisales Román <i>*</i> FP&amp;A · Data · IA</div>
+<header class="hero light">
+ <div class="wrap">
+  <div>
+   <p class="who">Juan Esteban Grisales Román</p>
+   <div class="roles mono"><span class="sh c"></span><span class="sh s"></span><span class="sh t"></span><span class="sh h"></span>&nbsp; FP&amp;A · Data · <span data-es>Automatización con IA</span><span data-en>AI automation</span></div>
+   <h1><span data-es>Entiendo con datos, construyo con tecnología y <span class="u"><em>mejoro por curiosidad.</em></span></span><span data-en>I understand with data, build with technology and <span class="u"><em>improve out of curiosity.</em></span></span></h1>
+    <p class="intro"><span data-es>¡Hola! Soy <b>Juan</b>, Ingeniero Industrial que también aprendió a programar. Me muevo entre <b>datos, tecnología, negocio y creatividad</b>, y lo que más disfruto es llevar una idea a la práctica: entender el problema, experimentar y construir algo que de verdad sirva.</span><span data-en>Hi! I'm <b>Juan</b>, an Industrial Engineer who also learned to code. I move between <b>data, technology, business and creativity</b>, and what I enjoy most is putting ideas into practice: understanding the problem, experimenting and building something that actually works.</span></p>
+    <div class="cta">
+    <a class="btn go" href="#casos"><span data-es>Ver casos</span><span data-en>See work</span> →</a>
+    <a class="btn" href="cv-juan-grisales.pdf" download>CV ↓</a>
+    <a class="btn" href="https://www.linkedin.com/in/estebangrisales/" target="_blank" rel="noopener">LinkedIn ↗</a>
+   </div>
+  </div>
+   <div class="mosaic" aria-label="Ciencia, ingeniería, diseño y arte">
+    <a href="#ciclo" class="tile" style="--bg:var(--blue);--fg:var(--chalk)"><span class="n mono">01</span><i class="shp c"></i><b><span data-es>Ciencia</span><span data-en>Science</span></b><small class="mono"><span data-es>datos</span><span data-en>data</span></small></a>
+    <a href="#ciclo" class="tile" style="--bg:var(--red);--fg:var(--chalk)"><span class="n mono">02</span><i class="shp s"></i><b><span data-es>Ingeniería</span><span data-en>Engineering</span></b><small class="mono"><span data-es>tecnología</span><span data-en>technology</span></small></a>
+    <a href="#ciclo" class="tile" style="--bg:var(--ink);--fg:var(--chalk)"><span class="n mono">04</span><i class="shp h"></i><b><span data-es>Arte</span><span data-en>Art</span></b><small class="mono"><span data-es>creatividad</span><span data-en>creativity</span></small></a>
+    <a href="#ciclo" class="tile" style="--bg:var(--yellow);--fg:var(--ink)"><span class="n mono">03</span><i class="shp t"></i><b><span data-es>Diseño</span><span data-en>Design</span></b><small class="mono"><span data-es>negocio</span><span data-en>business</span></small></a>
+    <span class="ast" aria-hidden="true">*</span>
+   </div>
+ </div>
+</header>
+
+
+
+<section id="casos" class="light" style="border-top:2px solid var(--ink)"><div class="wrap">
+ <div class="head rv">
+  <div class="n mono"><span class="sh c"></span><span data-es>01 · PROFESIONALES</span><span data-en>01 · PROFESSIONAL</span></div>
+  <div><h2><span data-es>Problemas que <em>ya no existen.</em></span><span data-en>Problems that <em>no longer exist.</em></span></h2>
+  <p class="muted"><span data-es>Me da igual si termina siendo un modelo financiero, una automatización, una app o una forma totalmente distinta de hacer las cosas. Lo que importa es que de verdad sirva.</span><span data-en>Whether it ends up as a financial model, an automation, an app or a completely different way of doing things, what matters is that it actually works.</span></p></div>
+ </div>
+ <div class="cases">
+  <article class="case wide rv" style="--c:var(--blue)">
+   <div class="viz"><svg viewBox="0 0 400 170">
+    <g font-family="JetBrains Mono" font-size="10" fill="#5E5A52"><text x="24" y="31">MX</text><text x="24" y="76">CL</text><text x="24" y="121">CO</text></g>
+    <rect x="56" y="20" width="250" height="16" fill="#1F3FBF"/><rect x="56" y="65" width="250" height="16" fill="#E63B2E"/><rect x="56" y="110" width="250" height="16" fill="#F2C230"/>
+    <g class="pop" style="animation-delay:.6s"><circle cx="340" cy="28" r="11" fill="#161616"/><path d="M334 28l4 4 8-8" stroke="#F3EEE3" stroke-width="2.5" fill="none"/></g>
+    <g class="pop" style="animation-delay:.9s"><circle cx="340" cy="73" r="11" fill="#161616"/><path d="M334 73l4 4 8-8" stroke="#F3EEE3" stroke-width="2.5" fill="none"/></g>
+    <g class="pop" style="animation-delay:1.2s"><circle cx="340" cy="118" r="11" fill="#161616"/><path d="M334 118l4 4 8-8" stroke="#F3EEE3" stroke-width="2.5" fill="none"/></g>
+    <text x="56" y="156" font-family="JetBrains Mono" font-size="10" fill="#5E5A52">P&amp;L · TRIAL BALANCE · VALIDATED</text>
+   </svg></div>
+   <p class="lede"><span data-es><b>Cuando el cierre se revisaba a mano,</b> construí una app que valida 3 países sola.</span><span data-en><b>When the close was checked by hand,</b> I built an app that validates 3 countries on its own.</span></p>
+   <h3><span data-es>El cierre mensual de 3 países, validado solo</span><span data-en>Month-end close for 3 countries, self-validating</span></h3>
+   <p><span data-es>Una WebApp en Google Apps Script procesa y valida las balanzas y el P&amp;L de México, Chile y Colombia de una sola vez.</span><span data-en>A Google Apps Script web app processes and validates trial balances and the P&amp;L for Mexico, Chile and Colombia in one pass.</span></p>
+   <div class="chips"><span class="chip">Apps Script</span><span class="chip">SQL</span><span class="chip">P&amp;L</span></div>
+   <div class="result"><b>−2 h</b><span data-es>de trabajo manual por procesamiento</span><span data-en>of manual work per run</span></div>
+   <a class="go-link mono" href="proyectos/cierre-mensual.html"><span data-es>Ver caso completo</span><span data-en>See full case</span> →</a>
+  </article>
+
+  <article class="case narrow rv" style="--c:var(--red)">
+   <div class="viz"><svg viewBox="0 0 300 170">
+    <text x="20" y="34" font-family="JetBrains Mono" font-size="10" fill="#5E5A52">ANTES / BEFORE · 2 SEM</text>
+    <rect class="shrink" x="20" y="44" width="260" height="26" fill="#E63B2E"/>
+    <text x="20" y="104" font-family="JetBrains Mono" font-size="10" fill="#5E5A52">AHORA / NOW</text>
+    <rect x="20" y="114" width="8" height="26" fill="#1F3FBF"/>
+    <text x="40" y="132" font-family="JetBrains Mono" font-size="12" fill="#1F3FBF">5 min</text>
+   </svg></div>
+   <p class="lede"><span data-es><b>Cuando un informe tardaba 2 semanas,</b> lo dejé en 5 minutos.</span><span data-en><b>When a report took 2 weeks,</b> I got it down to 5 minutes.</span></p>
+   <h3><span data-es>De 2 semanas a 5 minutos</span><span data-en>From 2 weeks to 5 minutes</span></h3>
+   <p><span data-es>Power BI para 11 sucursales y 3,000 socios, más herramientas en Apps Script y VBA que generan hasta 1,000 documentos al mes.</span><span data-en>Power BI for 11 branches and 3,000 members, plus Apps Script and VBA tools producing up to 1,000 documents a month.</span></p>
+   <div class="chips"><span class="chip">Power BI</span><span class="chip">VBA</span><span class="chip">Apps Script</span></div>
+   <div class="result"><b>+91%</b><span data-es>eficiencia operativa</span><span data-en>operational efficiency</span></div>
+  </article>
+
+  <article class="case narrow rv" style="--c:#C99A0A">
+   <div class="viz"><svg viewBox="0 0 300 170">
+    <g stroke="#d6cfbf"><line x1="20" y1="40" x2="280" y2="40"/><line x1="20" y1="85" x2="280" y2="85"/><line x1="20" y1="130" x2="280" y2="130"/></g>
+    <path class="draw" d="M20 120 L60 105 L100 110 L140 88 L180 80 L220 66 L260 52" stroke="#5E5A52" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+    <path class="draw" d="M20 124 L60 100 L100 116 L140 84 L180 90 L220 60 L260 46" stroke="#1F3FBF" stroke-width="3.5" fill="none"/>
+    <rect class="pop" style="animation-delay:1.6s" x="254" y="40" width="12" height="12" fill="#E63B2E"/>
+    <text x="20" y="158" font-family="JetBrains Mono" font-size="10" fill="#5E5A52">— ACTUAL  - - BUDGET</text>
+   </svg></div>
+   <p class="lede"><span data-es><b>Cuando dirección necesita decidir,</b> llevo los números y los escenarios.</span><span data-en><b>When leadership needs to decide,</b> I bring the numbers and the scenarios.</span></p>
+   <h3><span data-es>Presupuesto anual y Business Cases</span><span data-en>Annual budget and business cases</span></h3>
+   <p><span data-es>Modelos financieros para el Budget de tres países, seguimiento de Budget vs. Actuals y el caso para internalizar un servicio externo.</span><span data-en>Financial models for a three-country budget, Budget vs. Actuals tracking and the case for insourcing an external service.</span></p>
+   <div class="chips"><span class="chip">Excel</span><span class="chip">R</span><span class="chip">Odoo</span></div>
+   <div class="result"><b>CFO · CEO</b><span data-es>presento resultados a dirección</span><span data-en>I present results to leadership</span></div>
+  </article>
+
+  <article class="case wide rv" style="--c:var(--blue)">
+   <div class="viz"><svg viewBox="0 0 400 170">
+    <g stroke="#161616" stroke-width="1.5"><line class="draw" x1="200" y1="85" x2="70" y2="40"/><line class="draw" x1="200" y1="85" x2="330" y2="40"/><line class="draw" x1="200" y1="85" x2="90" y2="135"/><line class="draw" x1="200" y1="85" x2="310" y2="135"/></g>
+    <rect x="164" y="65" width="72" height="40" fill="#161616"/><text x="200" y="89" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#F3EEE3">NetSuite</text>
+    <g font-family="Archivo, sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+     <g class="pop" style="animation-delay:.6s"><circle cx="70" cy="40" r="18" fill="#1F3FBF"/><text x="70" y="44" fill="#fff">MX</text></g>
+     <g class="pop" style="animation-delay:.8s"><rect x="312" y="22" width="36" height="36" fill="#E63B2E"/><text x="330" y="44" fill="#fff">CL</text></g>
+     <g class="pop" style="animation-delay:1s"><path d="M90 112 L114 154 L66 154Z" fill="#F2C230"/><text x="90" y="148" fill="#161616">CO</text></g>
+     <g class="pop" style="animation-delay:1.2s"><path d="M284 150 a26 26 0 0 1 52 0Z" fill="#161616"/><text x="310" y="146" fill="#fff">SV</text></g>
+    </g>
+   </svg></div>
+   <p class="lede"><span data-es><b>Cuando un ERP llega a 4 países,</b> alguien tiene que mantener el hilo.</span><span data-en><b>When an ERP lands in 4 countries,</b> someone has to keep the thread.</span></p>
+   <h3><span data-es>6 implementaciones de ERP en 4 países</span><span data-en>6 ERP implementations in 4 countries</span></h3>
+   <p><span data-es>Seguimiento de proyectos Oracle NetSuite para clientes de flores, electrónica, moda y retail, bajo Scrum. Propuse usar IA (Tactiq + ChatGPT) para generar minutas automáticas.</span><span data-en>Tracked Oracle NetSuite projects for clients in flowers, electronics, fashion and retail, under Scrum. I introduced AI (Tactiq + ChatGPT) for automatic meeting minutes.</span></p>
+   <div class="chips"><span class="chip">NetSuite</span><span class="chip">Scrum</span><span class="chip">IA generativa</span></div>
+   <div class="result"><b>6</b><span data-es>implementaciones acompañadas</span><span data-en>implementations supported</span></div>
+  </article>
+ </div>
+</div></section>
+
+<section id="lab" class="lab"><div class="wrap">
+ <div class="head rv">
+  <div class="n mono"><span class="sh s"></span><span data-es>02 · LABORATORIO</span><span data-en>02 · LAB</span></div>
+  <div><h2><span data-es>Lo que construyo <em>por mi cuenta.</em></span><span data-en>What I build <em>on my own.</em></span></h2>
+  <p><span data-es>Cuando algo me estorba, lo resuelvo yo. Y cuando quiero aprender algo, busco datos y lo pruebo.</span><span data-en>When something gets in my way, I fix it myself. And when I want to learn something, I find data and try it.</span></p></div>
+ </div>
+ <div class="group mono"><span data-es>Apps propias — problemas míos, soluciones mías</span><span data-en>Own apps — my problems, my solutions</span></div>
+ <div class="pjs">
+  <article class="pj rv"><div class="pj-top mono"><span class="sh c"></span><span data-es>APP PROPIA</span><span data-en>OWN APP</span><span class="st"><span data-es>PUBLICADO</span><span data-en>LIVE</span></span></div>
+   <h3>ATLAS</h3><p class="lede"><span data-es><b>Llevo un año en CDMX y no conozco ni el 10 %.</b> Lo sé porque lo medí.</span><span data-en><b>A year in Mexico City and I don&#39;t know even 10% of it.</b> I know because I measured it.</span></p><p><span data-es>Crucé mi historial de Google Maps, Ecobici y Uber para convertirlo en un mapa que se desbloquea hexágono por hexágono, con estadísticas y logros.</span><span data-en>I combined my Google Maps, Ecobici and Uber history into a map that unlocks hexagon by hexagon, with stats and achievements.</span></p>
+   <div class="chips"><span class="chip">Python</span><span class="chip">GeoPandas</span><span class="chip">H3</span><span class="chip">React</span><span class="chip">MapLibre</span></div><a class="go-link mono" href="proyectos/atlas.html"><span data-es>Ver proyecto</span><span data-en>See project</span> →</a></article>
+  <article class="pj rv"><div class="pj-top mono"><span class="sh s"></span><span data-es>APP PROPIA</span><span data-en>OWN APP</span><span class="st"><span data-es>PRÓXIMAMENTE</span><span data-en>SOON</span></span></div>
+   <h3><span data-es>Reagendador de citas de visa</span><span data-en>Visa appointment rescheduler</span></h3><p class="lede"><span data-es><b>No quería pagarle a alguien</b> para estar cazando una cita de visa más pronto, así que lo automaticé.</span><span data-en><b>I didn't want to pay someone</b> to hunt for an earlier visa appointment, so I automated it.</span></p><p><span data-es>Una automatización que revisa la disponibilidad y reagenda tu cita cuando aparece una fecha mejor.</span><span data-en>An automation that checks availability and reschedules your appointment when a better date shows up.</span></p>
+   <div class="chips"><span class="chip">Automatización</span></div></article>
+ </div>
+ <div class="group mono"><span data-es>Análisis de estudio — práctica con datos reales</span><span data-en>Study analyses — practice with real data</span></div>
+ <div class="pjs">
+  <article class="pj rv"><div class="pj-top mono"><span class="sh t"></span><span data-es>ESTUDIO</span><span data-en>STUDY</span><span class="st">Maven #DataChallenge</span></div>
+   <h3><span data-es>¿Quién pide toda esta comida?</span><span data-en>Who orders all this food?</span></h3><p class="lede"><span data-es>2,240 clientes de una app de comida a domicilio: <b>quién compra, cuánto gasta y a quién le hablan las campañas.</b></span><span data-en>2,240 customers of a food delivery app: <b>who buys, how much they spend and who the campaigns reach.</b></span></p><p><span data-es>Los casados de 50–60 años son los que más gastan en campañas; los más jóvenes son los que más usan descuentos. Recomendación: lealtad para jóvenes y campañas en meses flojos.</span><span data-en>Married 50–60 year-olds spend the most during campaigns; younger customers use discounts the most. Recommendation: loyalty for younger buyers and campaigns in slow months.</span></p>
+   <div class="chips"><span class="chip">Excel</span><span class="chip">Power BI</span><span class="chip">Kaggle</span></div><a class="go-link mono" href="proyectos/comida-a-domicilio.html"><span data-es>Ver análisis</span><span data-en>See analysis</span> →</a></article>
+  <article class="pj rv"><div class="pj-top mono"><span class="sh h"></span><span data-es>ESTUDIO</span><span data-en>STUDY</span><span class="st">Datahut</span></div>
+   <h3><span data-es>Nike vs Adidas</span><span data-en>Nike vs Adidas</span></h3><p class="lede"><span data-es>2,620 tenis de los catálogos oficiales: <b>dos estrategias opuestas para vender lo mismo.</b></span><span data-en>2,620 sneakers from the official catalogs: <b>two opposite strategies to sell the same thing.</b></span></p><p><span data-es>Adidas apuesta por amplitud y descuentos de hasta 65%; Nike por exclusividad, precios de $100–$200 y descuentos casi nulos. Y no: más caro no significa mejor calificado.</span><span data-en>Adidas bets on breadth and discounts up to 65%; Nike on exclusivity, $100–$200 prices and almost no discounts. And no: pricier doesn't mean better rated.</span></p>
+   <div class="chips"><span class="chip">Google Sheets</span><span class="chip">Figma</span><span class="chip">Correlación</span></div><a class="go-link mono" href="proyectos/nike-vs-adidas.html"><span data-es>Ver análisis</span><span data-en>See analysis</span> →</a></article>
+ </div>
+</div></section>
+
+<section id="ciclo" class="manifesto dark"><div class="wrap">
+ <span class="mono">// <span data-es>lo que me guía desde hace años</span><span data-en>what has guided me for years</span></span>
+ <blockquote class="rv"><span data-es>El aporte de un dominio se convierte en <em>el producto del otro.</em></span><span data-en>The output of one domain becomes <em>the input of another.</em></span></blockquote>
+ <cite><span data-es>Inspirado en el ciclo de la creatividad de Neri Oxman</span><span data-en>Inspired by Neri Oxman's cycle of creativity</span></cite>
+ <div class="chain rv">
+  <div class="link"><div class="lk"><span class="sh c"></span><span data-es>Ciencia</span><span data-en>Science</span><small><span data-es>datos</span><span data-en>data</span></small></div><p><span data-es>Convierte la <b>información</b> en <b>conocimiento</b>.</span><span data-en>Turns <b>information</b> into <b>knowledge</b>.</span></p><div class="chips"><span class="chip">SQL</span><span class="chip">Python</span><span class="chip">R</span><span class="chip">Power BI</span><span class="chip">Looker</span></div></div>
+  <div class="link"><div class="lk"><span class="sh s"></span><span data-es>Ingeniería</span><span data-en>Engineering</span><small><span data-es>tecnología</span><span data-en>tech</span></small></div><p><span data-es>Convierte el <b>conocimiento</b> en <b>utilidad</b>.</span><span data-en>Turns <b>knowledge</b> into <b>utility</b>.</span></p><div class="chips"><span class="chip">Claude Code</span><span class="chip">Apps Script</span><span class="chip">R Shiny</span><span class="chip">VBA</span></div></div>
+  <div class="link"><div class="lk"><span class="sh t"></span><span data-es>Diseño</span><span data-en>Design</span><small><span data-es>negocio</span><span data-en>business</span></small></div><p><span data-es>Convierte la <b>utilidad</b> en <b>comportamiento</b> y contexto.</span><span data-en>Turns <b>utility</b> into <b>behavior</b> and context.</span></p><div class="chips"><span class="chip">Budget</span><span class="chip">Forecast</span><span class="chip">Business cases</span><span class="chip">BPMN</span></div></div>
+  <div class="link"><div class="lk"><span class="sh h"></span><span data-es>Arte</span><span data-en>Art</span><small><span data-es>creatividad</span><span data-en>creativity</span></small></div><p><span data-es>Toma ese comportamiento y <b>cuestiona</b> cómo vemos el mundo.</span><span data-en>Takes that behavior and <b>questions</b> how we see the world.</span></p><div class="chips"><span class="chip"><span data-es>Prototipos</span><span data-en>Prototyping</span></span><span class="chip"><span data-es>Experimentos con IA</span><span data-en>AI experiments</span></span></div></div>
+ </div>
+ <p class="mine"><span data-es>Ingeniería Industrial (TecNM) · Diplomado en Ciencia de Datos · Inglés C1.</span><span data-en>B.S. Industrial Engineering (TecNM) · Data Science diploma · C1 English.</span><br><span data-es>Mi trabajo vive en ese ciclo: <b>datos</b> que se vuelven <b>herramientas</b>, herramientas que cambian <b>cómo trabaja un negocio</b>, y la <b>curiosidad</b> de preguntar si hay una forma mejor.</span><span data-en>My work lives in that cycle: <b>data</b> that becomes <b>tools</b>, tools that change <b>how a business works</b>, and the <b>curiosity</b> to ask whether there's a better way.</span></p>
+</div></section>
+
+<section id="ruta" class="light"><div class="wrap">
+ <div class="head rv">
+  <div class="n mono"><span class="sh t"></span><span data-es>RUTA</span><span data-en>PATH</span></div>
+  <div><h2><span data-es>Cómo <em>llegué aquí.</em></span><span data-en>How I <em>got here.</em></span></h2>
+  <p class="muted"><span data-es>Pasé por el análisis de datos, la gestión de proyectos, la automatización y la mejora de procesos. Ahí aprendí que casi cualquier tarea repetitiva puede convertirse en algo mejor, y que ser tú quien crea esa solución no tiene precio.</span><span data-en>I went through data analysis, project management, automation and process improvement. That's where I learned almost any repetitive task can become something better, and that being the one who builds that solution is priceless.</span></p>
+  <a class="go-link mono" style="display:inline-block;margin-top:16px" href="sobre-mi.html"><span data-es>Conoce mi historia completa</span><span data-en>Read my full story</span> →</a></div>
+ </div>
+ <div class="path">
+  <div class="step rv"><div class="mono"><span data-es>Dic 2025 — hoy</span><span data-en>Dec 2025 — now</span></div><div><h3>Financial Planning &amp; Analysis</h3><div class="co">Ben &amp; Frank · CDMX</div></div><span class="sh t"></span></div>
+  <div class="step rv"><div class="mono">2024 — 2025</div><div><h3>Logistics Data Analyst</h3><div class="co">Serviap Logistics · <span data-es>Remoto</span><span data-en>Remote</span></div></div><span class="sh c"></span></div>
+  <div class="step rv"><div class="mono">2024</div><div><h3><span data-es>Analista de mejora de procesos</span><span data-en>Process Improvement Analyst</span></h3><div class="co">CICCH A.C.</div></div><span class="sh s"></span></div>
+  <div class="step rv"><div class="mono">2023 — 2024</div><div><h3>Project Tracking</h3><div class="co">Be Exponential</div></div><span class="sh h"></span></div>
+  <div class="step rv"><div class="mono">2022</div><div><h3>Continuous Improvement Intern</h3><div class="co">Metal Technologies México</div></div><span class="sh s"></span></div>
+ </div>
+</div></section>
+
+<section id="creencias" class="dark"><div class="wrap">
+ <div class="head rv">
+  <div class="n mono" style="color:var(--cyan)"><span class="sh s"></span><span data-es>CREENCIAS</span><span data-en>BELIEFS</span></div>
+  <div><h2><span data-es>Mis 4 <em>creencias.</em></span><span data-en>My 4 <em>beliefs.</em></span></h2>
+  <p class="muted"><span data-es>Lo que guía cómo trabajo, sin importar la herramienta.</span><span data-en>What guides how I work, whatever the tool.</span></p></div>
+ </div>
+ <div class="beliefs rv">
+  <div class="belief" style="--c:var(--blue)"><div class="ico round" style="color:#fff"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="12"/><path d="M30 30l10 10"/><path d="M17.5 17.5a4 4 0 1 1 5.5 3.7c-1 .5-1.5 1.2-1.5 2.3"/></svg></div><h3><span data-es>Entender antes de construir</span><span data-en>Understand before building</span></h3></div>
+  <div class="belief" style="--c:var(--red)"><div class="ico" style="color:#fff"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 20a14 14 0 0 1 24-7l4 4"/><path d="M38 9v8h-8"/><path d="M38 28a14 14 0 0 1-24 7l-4-4"/><path d="M10 39v-8h8"/></svg></div><h3><span data-es>Lo repetitivo es una invitación</span><span data-en>Repetition is an invitation</span></h3></div>
+  <div class="belief" style="--c:var(--yellow)"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6h10"/><path d="M21 6v12L10 37a3 3 0 0 0 2.6 4.5h22.8A3 3 0 0 0 38 37L27 18V6"/><path d="M15 29h18"/></svg></div><h3><span data-es>No saber todavía no es un límite</span><span data-en>Not knowing yet is not a limit</span></h3></div>
+  <div class="belief" style="--c:var(--chalk)"><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="32" height="26" rx="2"/><path d="M8 17h32"/><path d="M17 27l4 4 9-9"/><path d="M18 42h12"/></svg></div><h3><span data-es>Si nadie lo usa, no sirve</span><span data-en>If nobody uses it, it doesn't work</span></h3></div>
+ </div>
+ <p class="loud rv"><span data-es>Lo que todavía no sé, <em>lo aprendo construyéndolo.</em></span><span data-en>What I don't know yet, <em>I learn by building it.</em></span></p>
+</div></section>
+
+
+
+<section id="contacto" class="light"><div class="wrap">
+ <div class="contact rv">
+  <svg class="deco" viewBox="0 0 400 400" aria-hidden="true"><circle cx="150" cy="150" r="110" fill="#1F3FBF"/><rect x="210" y="160" width="150" height="150" fill="#F2C230"/><path d="M70 370 L160 210 L250 370Z" fill="#161616"/></svg>
+  <div class="mono" style="opacity:.85"><span data-es>CONTACTO</span><span data-en>CONTACT</span></div>
+  <h2><span data-es>¿Estás construyendo algo? <em>¡Hablemos!</em></span><span data-en>Building something? <em>Let's talk!</em></span></h2>
+  <p><span data-es>Si estás experimentando o buscando nuevas formas de hacer crecer tu proyecto, me encantaría escucharte. Últimamente me interesa mucho cómo la IA está cambiando la manera en que trabajamos y decidimos.</span><span data-en>If you're experimenting or looking for new ways to grow your project, I'd love to hear about it. Lately I'm very into how AI is changing the way we work and make decisions.</span></p>
+  <div class="cta">
+   <a class="btn go" href="mailto:estangrisales@gmail.com">estangrisales@gmail.com</a>
+   <a class="btn" href="https://www.linkedin.com/in/estebangrisales/" target="_blank" rel="noopener">LinkedIn ↗</a>
+   <a class="btn" href="cv-juan-grisales.pdf" download>CV ↓</a>
+  </div>
+ </div>
+ <p class="wordmark" aria-hidden="true">Juan Esteban<br>Grisales Román<sup>*</sup></p>
+ <footer class="mono"><span>© 2026 Juan Esteban Grisales Román</span><span>CDMX · 19.43°N 99.13°W</span></footer>
+</div></section>
+
+<script>
+const b=document.getElementById('lang'),h=document.documentElement;
+function cyc(){}
+function setL(l){h.lang=l;b.textContent=l==='es'?'EN':'ES';try{localStorage.setItem('lang',l)}catch(e){}cyc()}
+let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+setL(saved||((navigator.language||'es').startsWith('es')?'es':'en'));
+b.onclick=()=>setL(h.lang==='es'?'en':'es');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
